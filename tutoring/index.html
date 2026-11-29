@@ -92,22 +92,42 @@ footer a { color:#f8df9e; }
 </main>
 <footer>© Charlie Bee's Tutoring · <a href="#top">Back to top</a><!-- EDIT: add a link to your tutoring privacy policy when available. --></footer>
 <script>
-// EDIT: add your hosted form endpoint, or use the Web3Forms configuration below.
-const FORM_ENDPOINT = "";
-const WEB3FORMS_ACCESS_KEY = ""; // Public form access key, not a private API credential.
-const form = document.getElementById("enquiry-form");
-const endpoint = FORM_ENDPOINT || (WEB3FORMS_ACCESS_KEY ? "https://api.web3forms.com/submit" : "");
-if (endpoint) {
-  form.action = endpoint;
-  if (WEB3FORMS_ACCESS_KEY && !FORM_ENDPOINT) {
-    const key = document.createElement("input");
-    key.type = "hidden"; key.name = "access_key"; key.value = "1940c012-0c8b-4925-8ec8-893ad5714109";
-    form.appendChild(key);
-  }
-  document.getElementById("send").disabled = false;
-  document.getElementById("form-status").textContent = "";
-}
-form.addEventListener("submit", event => { if (!endpoint) event.preventDefault(); });
+  const form = document.getElementById("support-form");
+  const send = document.getElementById("send");
+  const status = document.getElementById("form-status");
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    send.disabled = true;
+    status.textContent = "Sending your message...";
+
+    try {
+      const response = await fetch(
+        "https://api.web3forms.com/submit",
+        {
+          method: "POST",
+          body: new FormData(form)
+        }
+      );
+
+      const result = await response.json();
+
+      if (response.ok && result.success) {
+        status.textContent =
+          "Thanks! Your message has been sent successfully.";
+        form.reset();
+      } else {
+        status.textContent =
+          "Sorry, your message could not be sent. Please try again.";
+      }
+    } catch (error) {
+      status.textContent =
+        "Unable to send your message. Please check your connection.";
+    } finally {
+      send.disabled = false;
+    }
+  });
 </script>
 </body>
 </html>
