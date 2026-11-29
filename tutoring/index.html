@@ -81,21 +81,20 @@ footer a { color:#f8df9e; }
   
 <form id="support-form" action="https://api.web3forms.com/submit" method="POST">
         <input type="hidden" name="access_key" value="1940c012-0c8b-4925-8ec8-893ad5714109">
-        <input type="hidden" name="app_name" value="myStudents">
-        <input type="hidden" name="from_name" value="myStudents Support">
-        <label for="email">Your email address</label>
-        <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required maxlength="254">
-        <label for="subject">Subject</label>
-        <input id="subject" name="subject" type="text" placeholder="What can we help with?" required maxlength="150">
-        <label for="message">Message</label>
-        <textarea id="message" name="message" placeholder="Tell us what's happening…" required maxlength="5000"></textarea>
+        <input type="hidden" name="subject" value="Charlie Bee's Tutoring enquiry">
+        <input type="hidden" name="app_name" value="Charlie Bee's Tutoring">
+        <input type="hidden" name="from_name" value="Charlie Bee's Tutoring">
+        <label for="name">Your name</label><input id="name" name="name" autocomplete="name" required maxlength="100">
+<label for="email">Your email address</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="254">
+<label for="message">How can we help?</label><textarea id="message" name="message" placeholder="Tell us about the year level and maths topics you would like help with…" required maxlength="3000"></textarea>
+<p class="note">Please avoid including children's full names, school details or other sensitive information in this initial enquiry.</p>
         <button id="send" type="submit">Send message</button>
         <p id="form-status" class="status" role="status"></p>
       </form>
     </section>
 
   </main>
-  <footer>© Charlie Bees · <a href="/mycobba/privacy.html">Privacy Policy</a> · <a href="/">Home</a></footer>
+  <footer>© Charlie Bees · <a href="/tutoring/privacy.html">Privacy Policy</a> · <a href="/">Home</a></footer>
   
 <script>
   const form = document.getElementById("support-form");
