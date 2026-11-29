@@ -78,7 +78,9 @@ footer a { color:#f8df9e; }
 <section class="card" id="contact"><p class="eyebrow">Get in touch</p><h2>Let's talk about tutoring</h2><p>Have a question about lessons or want to discuss how tutoring might help? We'd love to hear from you.</p>
 <!-- EDIT: add your actual contact details, location and fees if desired. -->
 <p class="note">[Add contact email, phone number and service area here.]</p>
-<form id="enquiry-form" method="POST">
+<form id="enquiry-form" action="https://api.web3forms.com/submit" method="POST">
+  <input type="hidden" name="access_key" value="1940c012-0c8b-4925-8ec8-893ad5714109">
+  <input type="hidden" name="app_name" value="CBTutoring">
 <input type="hidden" name="subject" value="Charlie Bee's Tutoring enquiry">
 <input type="hidden" name="from_name" value="Charlie Bee's Tutoring">
 <label for="name">Your name</label><input id="name" name="name" autocomplete="name" required maxlength="100">
