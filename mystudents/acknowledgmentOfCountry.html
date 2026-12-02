@@ -1,1 +1,121 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Acknowledgment of Country">
+  <title>Acknowledgment of Country</title>
 
+  <style>
+    :root {
+      --navy: #142b3b;
+      --gold: #f6bf4f;
+      --cream: #fffaf0;
+      --ink: #263747;
+      --muted: #607080;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont,
+                   "Segoe UI", sans-serif;
+      color: var(--ink);
+      line-height: 1.7;
+      background: var(--cream);
+    }
+
+    a { color: #176b9b; }
+
+    .container {
+      max-width: 850px;
+      margin: auto;
+      padding: 12px 24px;
+    }
+
+    header {
+      background: var(--navy);
+      color: white;
+      padding: 24px 0;
+    }
+
+    .brand {
+      font-size: 1.4rem;
+      font-weight: 750;
+      text-decoration: none;
+      color: white;
+    }
+
+    .brand span { color: var(--gold); }
+
+    main {
+      background: white;
+      border-radius: 18px;
+      padding: 45px;
+      margin: -35px auto 35px;
+      position: relative;
+      box-shadow: 0 12px 40px rgba(0,0,0,.05);
+    }
+
+    h2 {
+      color: var(--navy);
+      font-size: 1.4rem;
+      margin-top: 38px;
+    }
+
+    h2:first-child { margin-top: 0; }
+
+    ul { padding-left: 24px; }
+    li { margin-bottom: 8px; }
+
+    .meta {
+      color: var(--muted);
+      font-size: .9rem;
+      margin-bottom: 25px;
+    }
+
+    footer {
+      padding: 0 0;
+      color: var(--muted);
+      text-align: center;
+      font-size: .9rem;
+    }
+
+    @media (max-width: 600px) {
+      main { padding: 25px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container">
+    <a class="brand" href="/">
+      🐝 charlie<span>bees</span>
+    </a>
+  </div>
+</header>
+
+<div class="container">
+<main>
+
+  <h2>Acknowledgment of Country</h2>
+  <p>Charlie Bee's products are developed on the lands of the Yuin People on the Far South Coast of New South Wales, Australia.  We acknowledge that this land was never ceded, and we recognise that Indigenous People have cared for this country over thousands and thousands of years.   We express our deep respect and gratitude for all the wisdom of the Elders past, present and emerging. </p>
+  
+</main>
+</div>
+
+<footer>
+  &copy; <span id="year"></span> Charlie Bees.
+  Made in Australia.
+</footer>
+
+<script>
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
+</script>
+
+</body>
+</html>
